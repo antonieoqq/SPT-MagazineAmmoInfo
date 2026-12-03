@@ -118,13 +118,21 @@ namespace MagazineAmmoInfo
             {
                 int maxRows = Math.Max(1, Plugin.MaxRows.Value);
                 int shown = Math.Min(groups.Count, maxRows);
+                bool showDamageAndPenetration = Plugin.ShowDamageAndPenetration.Value;
 
                 for (int i = 0; i < shown; i++)
                 {
                     AmmoGroup group = groups[i];
-                    string line = Loc.T(
-                        $"{i + 1}. {group.Name} ×{group.Count}   威力 {group.Damage} · 穿透 {group.Penetration}",
-                        $"{i + 1}. {group.Name} x{group.Count}   DMG {group.Damage} · PEN {group.Penetration}");
+                    string line = showDamageAndPenetration
+                        ? Loc.T(
+                            $"{group.Name} ×{group.Count}   威力 {group.Damage} · 穿透 {group.Penetration}",
+                            $"{group.Name} x{group.Count}   DMG {group.Damage} · PEN {group.Penetration}")
+                        : Loc.T(
+                            $"{group.Name} ×{group.Count}",
+                            $"{group.Name} x{group.Count}");
+                    //string line = Loc.T(
+                    //    $"{group.Name} ×{group.Count}    [{group.Damage}/{group.Penetration}]",
+                    //    $"{group.Name} x{group.Count}    [{group.Damage}/{group.Penetration}]");
 
                     sb.Append("<color=");
                     sb.Append(TierColor(group.Penetration));

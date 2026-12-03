@@ -18,6 +18,7 @@ namespace MagazineAmmoInfo
         internal static ConfigEntry<bool> Enabled;
         internal static ConfigEntry<string> Language;
         internal static ConfigEntry<bool> ShowEmptyMagazine;
+        internal static ConfigEntry<bool> ShowDamageAndPenetration;
         internal static ConfigEntry<int> MaxRows;
         internal static ConfigEntry<bool> ShowTotal;
         internal static ConfigEntry<bool> DebugLog;
@@ -47,6 +48,9 @@ namespace MagazineAmmoInfo
 
             ShowTotal = Config.Bind("General", "Show total rounds", true,
                 "Append a total-rounds line below the ammo rows.");
+
+            ShowDamageAndPenetration = Config.Bind("General", "Show damage and penetration", true,
+                "Display damage and penetration values for each ammo type.");
 
             MaxRows = Config.Bind("General", "Max ammo type rows", 6,
                 new ConfigDescription(
